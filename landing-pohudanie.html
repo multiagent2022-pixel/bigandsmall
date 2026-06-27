@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ФормаТела — Похудение без срывов</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --forest:   #1A2E1A;
+      --forest2:  #243824;
+      --lime:     #8CC63F;
+      --lime-dim: #6FA030;
+      --cream:    #F7F4EE;
+      --sand:     #EDE8DF;
+      --ink:      #2D2D2D;
+      --muted:    #6B7361;
+      --white:    #FFFFFF;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      color: var(--ink);
+      background: var(--cream);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 18px 40px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: transparent;
+      transition: background .35s, box-shadow .35s;
+    }
+    nav.scrolled {
+      background: rgba(26,46,26,.96);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 2px 20px rgba(0,0,0,.25);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--white);
+      letter-spacing: .04em;
+    }
+    .nav-logo span { color: var(--lime); }
+    .nav-cta {
+      background: var(--lime);
+      color: var(--forest);
+      padding: 10px 26px;
+      border-radius: 50px;
+      font-size: .85rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background .2s, transform .15s;
+    }
+    .nav-cta:hover { background: var(--lime-dim); transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: var(--forest);
+      display: flex; align-items: center;
+      padding: 120px 40px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 60% 50%, rgba(140,198,63,.13) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    /* leaf decoration */
+    .hero::after {
+      content: '';
+      position: absolute;
+      right: -80px; top: 50%;
+      transform: translateY(-50%);
+      width: 520px; height: 520px;
+      border-radius: 60% 40% 60% 40% / 50% 60% 40% 50%;
+      border: 1px solid rgba(140,198,63,.18);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      width: 100%;
+      position: relative; z-index: 1;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(140,198,63,.15);
+      border: 1px solid rgba(140,198,63,.35);
+      color: var(--lime);
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 50px;
+      margin-bottom: 28px;
+    }
+    .hero-eyebrow::before { content: '●'; font-size: .55rem; animation: blink 1.8s infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 4.5vw, 4rem);
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--white);
+      margin-bottom: 24px;
+    }
+    h1 em {
+      font-style: italic;
+      color: var(--lime);
+    }
+
+    .hero-sub {
+      color: rgba(255,255,255,.65);
+      font-size: 1.05rem;
+      line-height: 1.7;
+      margin-bottom: 40px;
+      max-width: 420px;
+    }
+
+    .hero-actions {
+      display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--lime);
+      color: var(--forest);
+      padding: 16px 36px;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background .2s, transform .15s, box-shadow .2s;
+      box-shadow: 0 4px 24px rgba(140,198,63,.35);
+    }
+    .btn-primary:hover {
+      background: var(--lime-dim);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(140,198,63,.45);
+    }
+    .btn-ghost {
+      color: rgba(255,255,255,.7);
+      font-size: .9rem;
+      text-decoration: none;
+      display: flex; align-items: center; gap: 6px;
+      transition: color .2s;
+    }
+    .btn-ghost:hover { color: var(--white); }
+    .btn-ghost::before { content: '▶'; font-size: .65rem; }
+
+    /* counter card */
+    .hero-stats {
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .stat-card {
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 20px;
+      padding: 28px 32px;
+      backdrop-filter: blur(6px);
+    }
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      font-weight: 900;
+      color: var(--lime);
+      line-height: 1;
+    }
+    .stat-number .suffix { font-size: 1.8rem; }
+    .stat-label {
+      color: rgba(255,255,255,.55);
+      font-size: .85rem;
+      margin-top: 6px;
+    }
+    .stat-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .stat-card-sm {
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 16px;
+      padding: 20px 22px;
+      backdrop-filter: blur(6px);
+    }
+    .stat-card-sm .stat-number { font-size: 2rem; }
+    .stat-card-sm .suffix { font-size: 1.1rem; }
+
+    /* ── PROBLEM ── */
+    .section { padding: 100px 40px; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+
+    .section-label {
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--lime-dim);
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 20px;
+    }
+
+    .problem-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+      margin-top: 60px;
+    }
+
+    .problem-text p {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+
+    .pain-list {
+      list-style: none;
+      margin-top: 32px;
+    }
+    .pain-list li {
+      display: flex; align-items: flex-start; gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--sand);
+      color: var(--ink);
+      font-size: .95rem;
+      line-height: 1.6;
+    }
+    .pain-list li:last-child { border-bottom: none; }
+    .pain-icon {
+      width: 28px; height: 28px; flex-shrink: 0;
+      background: var(--sand);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .8rem;
+      margin-top: 2px;
+    }
+
+    .quote-block {
+      background: var(--forest);
+      border-radius: 28px;
+      padding: 48px 40px;
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+    .quote-block::before {
+      content: '"';
+      position: absolute;
+      top: -20px; left: 24px;
+      font-family: 'Playfair Display', serif;
+      font-size: 14rem;
+      color: rgba(140,198,63,.1);
+      line-height: 1;
+      pointer-events: none;
+    }
+    .quote-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-style: italic;
+      line-height: 1.6;
+      color: var(--white);
+      position: relative; z-index: 1;
+      margin-bottom: 28px;
+    }
+    .quote-author {
+      display: flex; align-items: center; gap: 14px;
+      position: relative; z-index: 1;
+    }
+    .author-avatar {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--lime), var(--lime-dim));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 1.1rem; color: var(--forest);
+    }
+    .author-name { font-weight: 600; font-size: .9rem; }
+    .author-result { color: var(--lime); font-size: .8rem; }
+
+    /* ── METHOD ── */
+    .method { background: var(--forest); }
+    .method h2 { color: var(--white); }
+    .method .section-label { color: var(--lime); }
+
+    .method-steps {
+      margin-top: 60px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .step {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 24px;
+      padding: 36px 30px;
+      transition: background .25s, transform .25s;
+    }
+    .step:hover {
+      background: rgba(140,198,63,.1);
+      transform: translateY(-4px);
+    }
+    .step-icon {
+      width: 56px; height: 56px;
+      background: rgba(140,198,63,.15);
+      border: 1px solid rgba(140,198,63,.3);
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 24px;
+    }
+    .step h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+    .step p {
+      color: rgba(255,255,255,.55);
+      font-size: .9rem;
+      line-height: 1.7;
+    }
+
+    /* ── RESULTS ── */
+    .results-header {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 60px;
+    }
+    .results-header p {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.7;
+      margin-top: 12px;
+    }
+
+    .testimonials {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .tcard {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 32px 28px;
+      box-shadow: 0 2px 20px rgba(0,0,0,.06);
+      transition: box-shadow .25s, transform .25s;
+    }
+    .tcard:hover {
+      box-shadow: 0 8px 36px rgba(0,0,0,.1);
+      transform: translateY(-3px);
+    }
+    .tcard-header {
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 20px;
+    }
+    .tcard-avatar {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #8CC63F, #4a8a1a);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 1.15rem; color: white;
+      flex-shrink: 0;
+    }
+    .tcard-avatar.b { background: linear-gradient(135deg, #5ba3d9, #2d6fa3); }
+    .tcard-avatar.c { background: linear-gradient(135deg, #e88c3a, #c46a1c); }
+    .tcard-name { font-weight: 600; font-size: .95rem; }
+    .tcard-meta { font-size: .78rem; color: var(--muted); }
+    .tcard-badge {
+      display: inline-block;
+      background: rgba(140,198,63,.15);
+      color: var(--lime-dim);
+      font-size: .72rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 50px;
+      margin-bottom: 14px;
+    }
+    .tcard p {
+      color: var(--muted);
+      font-size: .9rem;
+      line-height: 1.7;
+    }
+    .stars { color: #F5A623; font-size: .85rem; margin-bottom: 10px; }
+
+    /* ── FAQ ── */
+    .faq { background: var(--sand); }
+    .faq-inner { max-width: 760px; margin: 0 auto; }
+    .faq-inner .section-label,
+    .faq-inner h2 { text-align: center; }
+    .faq-inner h2 { margin-bottom: 48px; }
+
+    .faq-item {
+      background: var(--white);
+      border-radius: 16px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    .faq-q {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 22px 28px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: 'Inter', sans-serif;
+      font-size: .97rem;
+      font-weight: 600;
+      color: var(--ink);
+      gap: 16px;
+    }
+    .faq-arrow {
+      width: 28px; height: 28px; flex-shrink: 0;
+      background: var(--cream);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .65rem;
+      transition: transform .3s, background .2s;
+    }
+    .faq-item.open .faq-arrow {
+      transform: rotate(180deg);
+      background: var(--lime);
+      color: white;
+    }
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .4s ease, padding .3s;
+      padding: 0 28px;
+      color: var(--muted);
+      font-size: .92rem;
+      line-height: 1.75;
+    }
+    .faq-item.open .faq-a {
+      max-height: 300px;
+      padding: 0 28px 22px;
+    }
+
+    /* ── CTA ── */
+    .cta-section {
+      background: var(--forest);
+      text-align: center;
+      padding: 120px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 70% at 50% 50%, rgba(140,198,63,.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .cta-section h2 { color: var(--white); position: relative; z-index: 1; margin-bottom: 16px; }
+    .cta-sub {
+      color: rgba(255,255,255,.6);
+      font-size: 1rem;
+      margin-bottom: 40px;
+      position: relative; z-index: 1;
+    }
+    .cta-form {
+      display: flex;
+      max-width: 480px;
+      margin: 0 auto;
+      gap: 12px;
+      position: relative; z-index: 1;
+    }
+    .cta-input {
+      flex: 1;
+      padding: 16px 22px;
+      border-radius: 50px;
+      border: none;
+      font-size: .95rem;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+    }
+    .cta-btn {
+      background: var(--lime);
+      color: var(--forest);
+      border: none;
+      padding: 16px 28px;
+      border-radius: 50px;
+      font-size: .95rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background .2s, transform .15s;
+      font-family: 'Inter', sans-serif;
+    }
+    .cta-btn:hover { background: var(--lime-dim); transform: translateY(-1px); }
+    .cta-note {
+      color: rgba(255,255,255,.35);
+      font-size: .78rem;
+      margin-top: 14px;
+      position: relative; z-index: 1;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #111a11;
+      padding: 40px;
+      text-align: center;
+      color: rgba(255,255,255,.3);
+      font-size: .8rem;
+    }
+    footer span { color: var(--lime); }
+
+    /* ── ANIMATIONS ── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .hero { padding: 110px 24px 70px; }
+      .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+      .hero::after { display: none; }
+      .section { padding: 70px 24px; }
+      .problem-grid { grid-template-columns: 1fr; gap: 40px; }
+      .method-steps { grid-template-columns: 1fr; }
+      .testimonials { grid-template-columns: 1fr; }
+      .cta-form { flex-direction: column; }
+      .cta-input { border-radius: 50px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fade-in { opacity: 1; transform: none; }
+      * { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo">Форма<span>Тела</span></div>
+  <a href="#cta" class="nav-cta">Начать бесплатно</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow">Научный подход к похудению</div>
+      <h1>Минус <em>8–15 кг</em> за 90 дней без голода</h1>
+      <p class="hero-sub">Персональная программа, которая работает с вашим метаболизмом, а не против него. Без жёстких диет, без срывов — только устойчивый результат.</p>
+      <div class="hero-actions">
+        <a href="#cta" class="btn-primary">Получить план питания →</a>
+        <a href="#results" class="btn-ghost">Смотреть результаты</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="stat-number">
+          <span id="counter">0</span><span class="suffix"> кг</span>
+        </div>
+        <div class="stat-label">сброшено участниками программы суммарно</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-card-sm">
+          <div class="stat-number"><span>4 800</span></div>
+          <div class="stat-label">участников прошли курс</div>
+        </div>
+        <div class="stat-card-sm">
+          <div class="stat-number"><span>94</span><span class="suffix">%</span></div>
+          <div class="stat-label">держат вес спустя год</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="section" id="problem">
+  <div class="section-inner">
+    <div class="problem-grid">
+      <div class="problem-text">
+        <div class="section-label">Почему это важно</div>
+        <h2>Почему диеты не работают?</h2>
+        <p>Жёсткие ограничения запускают стрессовую реакцию организма: метаболизм замедляется, кортизол растёт, и вес возвращается ещё быстрее.</p>
+        <p>Это не вопрос силы воли — это биология. Нужна стратегия, которая работает с вашим телом.</p>
+        <ul class="pain-list">
+          <li><span class="pain-icon">😩</span>Теряете вес, а потом набираете ещё больше</li>
+          <li><span class="pain-icon">🚫</span>Список запрещённых продуктов длиннее разрешённых</li>
+          <li><span class="pain-icon">😴</span>Хроническая усталость и срывы вечером</li>
+          <li><span class="pain-icon">📉</span>Через месяц вес встаёт намертво</li>
+          <li><span class="pain-icon">🤯</span>Не понимаете, что именно мешает худеть</li>
+        </ul>
+      </div>
+      <div class="quote-block fade-in">
+        <p class="quote-text">Я перепробовала всё: кето, интервальное голодание, монодиеты. Вес уходил на 2 недели, потом возвращался. ФормаТела — первое, что сработало навсегда.</p>
+        <div class="quote-author">
+          <div class="author-avatar">А</div>
+          <div>
+            <div class="author-name">Анна К., 34 года</div>
+            <div class="author-result">−14 кг за 3 месяца</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METHOD -->
+<section class="section method" id="method">
+  <div class="section-inner">
+    <div class="section-label">Как это работает</div>
+    <h2>Три шага к результату</h2>
+    <div class="method-steps">
+      <div class="step fade-in">
+        <div class="step-icon">🧬</div>
+        <h3>Анализ вашего тела</h3>
+        <p>Заполняете короткий опросник. Мы определяем тип метаболизма, уровень активности и пищевые привычки — составляем план только для вас.</p>
+      </div>
+      <div class="step fade-in">
+        <div class="step-icon">🥗</div>
+        <h3>Персональный план питания</h3>
+        <p>Никаких голодовок. Едите 4–5 раз в день любимые продукты в правильных сочетаниях. Рецепты просты и занимают 15 минут.</p>
+      </div>
+      <div class="step fade-in">
+        <div class="step-icon">📊</div>
+        <h3>Контроль и корректировка</h3>
+        <p>Еженедельные чек-ины с куратором. Если вес встал — корректируем план. Вы никогда не остаётесь один на один с проблемой.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="section" id="results">
+  <div class="section-inner">
+    <div class="results-header fade-in">
+      <div class="section-label">Реальные истории</div>
+      <h2>Они уже изменились</h2>
+      <p>Никаких студийных фото. Только живые результаты реальных людей с разным стартом и образом жизни.</p>
+    </div>
+    <div class="testimonials">
+      <div class="tcard fade-in">
+        <div class="tcard-header">
+          <div class="tcard-avatar">М</div>
+          <div>
+            <div class="tcard-name">Михаил Д., 41 год</div>
+            <div class="tcard-meta">Менеджер, сидячая работа</div>
+          </div>
+        </div>
+        <div class="stars">★★★★★</div>
+        <div class="tcard-badge">−11 кг за 85 дней</div>
+        <p>Думал, что в 40 уже не похудеть. Оказалось — возможно. Ем нормально, не считаю калории навязчиво. Жена говорит, что я выгляжу как 30.</p>
+      </div>
+      <div class="tcard fade-in">
+        <div class="tcard-header">
+          <div class="tcard-avatar b">О</div>
+          <div>
+            <div class="tcard-name">Ольга С., 29 лет</div>
+            <div class="tcard-meta">Молодая мама, нет времени</div>
+          </div>
+        </div>
+        <div class="stars">★★★★★</div>
+        <div class="tcard-badge">−9 кг за 70 дней</div>
+        <p>С маленьким ребёнком я думала, что похудеть нереально. Рецепты быстрые, порции семейные. Муж даже не заметил, что мы "на диете".</p>
+      </div>
+      <div class="tcard fade-in">
+        <div class="tcard-header">
+          <div class="tcard-avatar c">С</div>
+          <div>
+            <div class="tcard-name">Сергей В., 52 года</div>
+            <div class="tcard-meta">Предприниматель</div>
+          </div>
+        </div>
+        <div class="stars">★★★★★</div>
+        <div class="tcard-badge">−16 кг за 100 дней</div>
+        <p>Врач сказал худеть ради давления. Программа дала конкретный план без воды. Давление нормализовалось уже на 6-й неделе.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section faq">
+  <div class="section-inner faq-inner">
+    <div class="section-label">Вопросы и ответы</div>
+    <h2>Частые вопросы</h2>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Нужно ли считать калории каждый день?
+        <span class="faq-arrow">▾</span>
+      </button>
+      <div class="faq-a">Нет. В нашем подходе акцент на качество и сочетание продуктов, а не на цифры. Вы получаете готовые шаблоны порций и меню — просто следуете им, без таблиц и взвешивания граммов.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Подходит ли программа при хронических заболеваниях?
+        <span class="faq-arrow">▾</span>
+      </button>
+      <div class="faq-a">Перед началом рекомендуем проконсультироваться с врачом. Программа адаптируется под ограничения: исключаем продукты-триггеры, подбираем замены. Многие участники с диабетом 2 типа и гипертонией проходят курс успешно.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Что если вес встанет на плато?
+        <span class="faq-arrow">▾</span>
+      </button>
+      <div class="faq-a">Плато — нормальная часть процесса. Куратор отслеживает ваши показатели и заранее корректирует план до того, как вес останавливается надолго. Это и есть главное преимущество живой поддержки.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Сколько времени занимают тренировки?
+        <span class="faq-arrow">▾</span>
+      </button>
+      <div class="faq-a">Программа строится прежде всего на питании. Тренировки — опциональный бонус: 20–30 минут 3 раза в неделю ускоряют результат, но не являются обязательными. Результаты видны даже без занятий спортом.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Как долго держится результат?
+        <span class="faq-arrow">▾</span>
+      </button>
+      <div class="faq-a">94% участников сохраняют вес через год. Потому что мы не "садим на диету" — мы меняем пищевые привычки. После курса вы просто питаетесь иначе, не задумываясь об этом.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="cta">
+  <h2>Начните сегодня — первые 7 дней бесплатно</h2>
+  <p class="cta-sub">Введите e-mail и получите персональный план питания на первую неделю прямо сейчас</p>
+  <div class="cta-form">
+    <input type="email" class="cta-input" placeholder="ваш@email.com" />
+    <button class="cta-btn">Получить план →</button>
+  </div>
+  <p class="cta-note">Без обязательств. Без спама. Отписаться можно в один клик.</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <span>ФормаТела</span> — все права защищены</p>
+  <p style="margin-top:8px;">Результаты индивидуальны. Проконсультируйтесь с врачом перед изменением рациона.</p>
+</footer>
+
+<script>
+  // Sticky nav
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Animated counter
+  function animateCounter(target, duration) {
+    const el = document.getElementById('counter');
+    let start = 0;
+    const step = Math.ceil(target / (duration / 16));
+    const timer = setInterval(() => {
+      start += step;
+      if (start >= target) { el.textContent = target.toLocaleString('ru'); clearInterval(timer); }
+      else el.textContent = start.toLocaleString('ru');
+    }, 16);
+  }
+  // Start counter after short delay
+  setTimeout(() => animateCounter(48360, 2000), 600);
+
+  // Intersection observer for fade-in
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+
+  // FAQ toggle
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+</script>
+</body>
+</html>
